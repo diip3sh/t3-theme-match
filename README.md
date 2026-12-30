@@ -5,6 +5,7 @@ Not affiliated with or endorsed by T3 Tools, Inc. or refurnish.
 
 - **Theme colors**: the Blueprint mat, Dev artwork and controls take their color from the selected theme.
 - **Notes**: a notes button and panel. Notes stay in the app's local storage; nothing is sent anywhere.
+- **Stickies**: sticky notes on the new thread screen that you can drag, resize, tint and use as checklists.
 - **Agent activity**: sidebar sections for Needs you, Final look, Working and Idle.
 
 ## Install
@@ -18,7 +19,7 @@ bash apply.sh --auto    # also add it again by itself after each frontend update
 bash apply.sh --remove  # take it out again
 ```
 
-Turn parts off or on with `--notes off|on` and `--activity off|on`. Then reload T3 Code.
+Turn parts off or on with `--notes off|on` (notes and stickies) and `--activity off|on`. Then reload T3 Code.
 
 `apply.sh` puts the files inside the frontend's `index.html`. A custom frontend has full access to the desktop app, so read
 the code before you install it. A larger T3 Code or refurnish update can break parts of this.

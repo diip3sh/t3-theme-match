@@ -3,7 +3,10 @@
 - `themes/moonlight.json`: from [SoulSniper-V2/captains](https://github.com/SoulSniper-V2/captains), changed.
 - `theme-match.css`: includes artwork and styles adapted from T3 Code and [refurnish](https://github.com/maria-rcks/refurnish).
 
-Both are under the MIT License:
+Both are under the MIT License, below.
+
+- `stickies.js`: a JavaScript version of the pinboard in baton (0.1.188, written in Rust), following its look and motion.
+  Its license isn't known.
 
 ## captains
 
