@@ -1,0 +1,56 @@
+/* Agent activity: the sidebar's sections in the order Needs you, Final look, Working, Idle.
+   activity.js says what belongs where: data-act-in on the rows, data-act-head on the headings. Space sets the sections
+   apart, with no lines or boxes; each heading has the colour of its rows' marks. */
+[data-act] { reading-flow: flex-visual; /* Tab goes the way it looks */ }
+/* First by T3 Code's own markers, in its order of them: a row is measured as soon as it is there, before activity.js has
+   seen it. What activity.js says comes on top. */
+[data-act] > li:where(li[data-testid="sidebar-needs-header"], li[data-testid="sidebar-needs-header"] ~ li) { order: 2; }
+[data-act] > li:where(li[data-testid="sidebar-idle-header"], li[data-testid="sidebar-idle-header"] ~ li, li[data-testid="sidebar-active-placeholder"], li[data-testid="sidebar-active-placeholder"] ~ li) { order: 8; }
+[data-act] > li:where(li[data-testid="sidebar-drafts"], li[data-testid="sidebar-drafts"] ~ li) { order: 9; }
+[data-act] > li:where(li[data-testid="sidebar-working-header"], li[data-testid="sidebar-working-header"] ~ li) { order: 6; }
+[data-act] > li:where(li[data-testid="sidebar-snoozed-header"], li[data-testid="sidebar-snoozed-header"] ~ li, li[data-testid="sidebar-settled-header"], li[data-testid="sidebar-settled-header"] ~ li) { order: 10; }
+[data-act] > [data-act-head="needs"] { order: 1; --act: var(--warning-foreground); }
+[data-act] > [data-act-in="needs"] { order: 2; }
+[data-act] > [data-act-head="final"] { order: 3; --act: var(--success-foreground); }
+[data-act] > [data-act-in="final"] { order: 4; }
+[data-act] > [data-act-head="working"] { order: 5; --act: var(--info-foreground); }
+[data-act] > [data-act-in="working"] { order: 6; }
+[data-act] > [data-act-head="idle"] { order: 7; --act: var(--sidebar-muted-foreground); }
+[data-act] > [data-act-in="idle"] { order: 8; }
+[data-act] > [data-act-in="drafts"] { order: 9; }
+[data-act] > [data-act-in="parked"] { order: 10; }
+[data-act] > [data-act-head][data-act-empty] { display: none; }
+/* folded: all but the thread that is open */
+[data-act] > li[data-act-folded]:not(:has([aria-current]:not([aria-current="false"]))) { display: none; }
+
+/* a heading: T3 Code's own, starting where the marks do, left of the titles, and nearer to its rows than to the ones before.
+   The height stays T3 Code's 2rem, which it measures to place rows while one is dragged; the space above is a margin */
+[data-act] > [data-act-head] { height: 2rem; margin: .625rem 0 0; padding-top: .25rem; }
+[data-act] > [data-act-head][data-act-first] { margin-top: 0; }
+[data-act] > [data-act-head] > button { height: 1.75rem; color: color-mix(in srgb, var(--act) 78%, var(--sidebar-foreground)); font-weight: 600; }
+[data-act] > [data-act-head] > button > span > span { color: var(--sidebar-muted-foreground); opacity: 1; }
+/* the shelves below, on the same edge and in the same weight */
+[data-act] > li:is([data-testid="sidebar-snoozed-header"], [data-testid="sidebar-settled-header"]) { margin-inline: 0; }
+[data-act] > li:is([data-testid="sidebar-snoozed-header"], [data-testid="sidebar-settled-header"]) > button { font-weight: 600; }
+/* folded, an arrow says there is more; open, it shows on the way to a click */
+[data-act] > [data-act-head] > button::after {
+  content: ""; flex: none; width: .625rem; height: .625rem; background: currentColor; opacity: 0;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3.75 5 6.75 8 3.75'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+[data-act] > [data-act-head] > button:is([aria-expanded="false"], :focus-visible)::after { opacity: 1; }
+[data-act] > [data-act-head] > button[aria-expanded="false"]::after { rotate: -90deg; }
+[dir="rtl"] [data-act] > [data-act-head] > button[aria-expanded="false"]::after { rotate: 90deg; }
+@media (hover: hover) { [data-act] > [data-act-head] > button:hover::after { opacity: 1; } }
+/* T3 Code's own counts take in the finished and the working ones */
+[data-act] > [data-act-head] [data-count] { font-size: 0; }
+[data-act] > [data-act-head] [data-count]::after { content: attr(data-count); font-size: .71875rem; }
+
+/* the marks on the rows */
+[data-act] > [data-act-in="final"] [data-row-style] span[class~="bg-sidebar-foreground"][class~="rounded-full"] { background: var(--success-foreground); }
+[data-act] [data-inbox-row-activity="working"] { border-color: color-mix(in srgb, var(--info-foreground) 30%, transparent); border-top-color: var(--info-foreground); }
+
+/* while a row is dragged T3 Code places the others by its own order; this puts them back where they are seen. It moves what
+   is in a row, not the row: T3 Code measures the rows again on the way, and would take the shift for their place */
+[data-act][data-act-drag] > li { content-visibility: visible !important; }
+[data-act][data-act-drag] > li:not([data-act-held]) > * { translate: 0 var(--act-by, 0px); transition: translate 200ms ease !important; }
+@media (prefers-reduced-motion: reduce) { [data-act][data-act-drag] > li:not([data-act-held]) > * { transition: none !important; } }
